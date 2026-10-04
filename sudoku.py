@@ -37,4 +37,23 @@ def find_empty(board):
             if board[i][j]==0:
                 return (i, j)
     return None
+
+def solve(board):
+    x = find_empty(board)
+    if not x:
+        return True
+    row, col = x
+    for num in range(1, 10):
+        if is_valid(board, row, col, num):
+            board[row][col] = num
+            if solve(board):
+                return True
+            board[row][col] = 0
+    return False
+
 print_board(board)
+if solve(board):
+    print("Solved")
+    print_board(board)
+else:
+    print("No solution exists")
