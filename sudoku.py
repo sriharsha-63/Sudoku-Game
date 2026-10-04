@@ -1,23 +1,27 @@
 import copy
 import time
-board=[
-    [5, 3, 0, 0, 7, 0, 0, 0, 0],
-    [6, 0, 0, 1, 9, 5, 0, 0, 0],
-    [0, 9, 8, 0, 0, 0, 0, 6, 0],
-    [8, 0, 0, 0, 6, 0, 0, 0, 3],
-    [4, 0, 0, 8, 0, 3, 0, 0, 1],
-    [7, 0, 0, 0, 2, 0, 0, 0, 6],
-    [0, 6, 0, 0, 0, 0, 2, 8, 0], 
-    [0, 0, 0, 4, 1, 9, 0, 0, 5],
-    [0, 0, 0, 0, 8, 0, 0, 7, 9]
-]
+import random
+
+def generate_random_board():
+    board = [[0 for _ in range(9)] for _ in range(9)]
+    solve_random(board)
+    positions = [(i, j) for i in range(9) for j in range(9)]
+    random.shuffle(positions)
+    for i, j in positions:
+        temp = board[i][j]
+        board[i][j] = 0
+        temp_board = copy.deepcopy(board)
+        if count_solutions(temp_board) != 1:
+            board[i][j] = temp
+    return board
+
 def print_board(board):
     for row in board:
         print(row)
     print()
 
 def is_valid(board, row, col, num):
-    if row>8 or col>8 or board[row][col]!=0:
+    if board[row][col]!=0:
         return False
     for i in range(9):
         if board[row][i]==num:
@@ -89,6 +93,37 @@ def solve_with_best_cell(board):
             backtracks += 1
     return False
 
+def solve_random(board):
+    x = find_empty(board)
+    if not x:
+        return True
+    row, col = x
+    numbers = list(range(1, 10))
+    random.shuffle(numbers)
+    for num in numbers:
+        if is_valid(board, row, col, num):
+            board[row][col] = num
+            if solve_random(board):
+                return True
+            board[row][col] = 0
+    return False
+
+def count_solutions(board):
+    x = find_empty(board)
+    if not x:
+        return 1
+    row, col = x
+    count = 0
+    for num in range(1, 10):
+        if is_valid(board, row, col, num):
+            board[row][col] = num
+            count += count_solutions(board)
+            board[row][col] = 0
+            if count > 1:
+                return count
+    return count
+
+board = generate_random_board()
 print_board(board)
 steps = 0
 backtracks = 0
@@ -113,3 +148,4 @@ if solve(board1):
     print_board(board2)
 else:
     print("No solution exists")
+    
