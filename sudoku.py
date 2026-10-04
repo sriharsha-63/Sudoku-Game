@@ -149,10 +149,10 @@ def get_hint_for_puzzle(board):
 
 def get_hint_for_cell(board, row, col):
     if board[row][col] != 0:
-        return None
+        return "Filled"
     temp_board = copy.deepcopy(board)
     if not solve_with_best_cell(temp_board):
-        return None
+        return "Invalid"
     return temp_board[row][col]
 
 def make_move(board, row, col, num):
@@ -205,23 +205,25 @@ def play_game(difficulty):
             row = int(input("Enter row (0-8): "))
             col = int(input("Enter column (0-8): "))
             hint = get_hint_for_cell(board, row, col)
-            if hint is not None:
-                print(f"Hint: {hint}")
+            if hint == "Filled":
+                print("Cell is already filled")
+            elif hint == "Invalid":
+                print("You have made an incorrect move")
             else:
-                print("No hint available")
-        
+                print(f"Hint: {hint}")
+
         elif choice == "4":
             hint = get_hint_for_puzzle(board)
             if hint is not None:
                 print(f"Hint: {hint}")
             else:
-                print("No hint available")
+                print("You have made an incorrect move")
 
         elif choice == "5":
-            if solve(board):
-                print("Puzzle solved successfully")
-            else:
-                print("No solution exists")
+            temp_board = copy.deepcopy(original_board)
+            solve(temp_board)
+            print_board(temp_board)
+            print("Puzzle solved successfully")
 
         elif choice == "6":
             break
