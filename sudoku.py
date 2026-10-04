@@ -133,7 +133,7 @@ def count_solutions(board):
                 return count
     return count
 
-def get_hint(board):
+def get_hint_for_puzzle(board):
     temp_board = copy.deepcopy(board)
     if not solve_with_best_cell(temp_board):
         return None
@@ -155,30 +155,96 @@ def get_hint_for_cell(board, row, col):
         return None
     return temp_board[row][col]
 
+def make_move(board, row, col, num):
+    if board[row][col] != 0:
+        return False
+    elif is_valid(board, row, col, num):
+        board[row][col] = num
+        return True
+    return False
+
+def undo_move(board, original_board, row, col):
+    if original_board[row][col] != 0:
+        return False
+    if board[row][col] != 0:
+        board[row][col] = 0
+        return True
+    return False
+
+def play_game(difficulty):
+    board = generate_random_puzzle_by_difficulty(difficulty)
+    original_board = copy.deepcopy(board)
+    while True:
+        print_board(board)
+        print("1. Make a move")
+        print("2. Undo a move")
+        print("3. Get a hint for a cell")
+        print("4. Get a hint for the puzzle")
+        print("5. Solve the puzzle")
+        print("6. Exit")
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            row = int(input("Enter row (0-8): "))
+            col = int(input("Enter column (0-8): "))
+            num = int(input("Enter number (1-9): "))
+            if make_move(board, row, col, num):
+                print("Move made successfully")
+            else:
+                print("Invalid move")
+        
+        elif choice == "2":
+            row = int(input("Enter row (0-8): "))
+            col = int(input("Enter column (0-8): "))
+            if undo_move(board, original_board, row, col):
+                print("Move undone successfully")
+            else:
+                print("Invalid move to undo")
+        
+        elif choice == "3":
+            row = int(input("Enter row (0-8): "))
+            col = int(input("Enter column (0-8): "))
+            hint = get_hint_for_cell(board, row, col)
+            if hint is not None:
+                print(f"Hint: {hint}")
+            else:
+                print("No hint available")
+        
+        elif choice == "4":
+            hint = get_hint_for_puzzle(board)
+            if hint is not None:
+                print(f"Hint: {hint}")
+            else:
+                print("No hint available")
+
+        elif choice == "5":
+            if solve(board):
+                print("Puzzle solved successfully")
+            else:
+                print("No solution exists")
+
+        elif choice == "6":
+            break
+
+        else:
+            print("Invalid choice")
+
 def main():
-    global steps
-    steps = 0
-    board = generate_random_puzzle()
-    print_board(board)
-    steps = 0
-    board1 = copy.deepcopy(board)
-    start = time.perf_counter()
-    if solve(board1):
-        end = time.perf_counter()
-        print("Solved with normal cell")
-        print(f"Steps: {steps}")
-        print(f"Time: {end - start:.2f} seconds")
-        steps = 0
-        board2 = copy.deepcopy(board)
-        start = time.perf_counter()
-        solve_with_best_cell(board2)
-        end = time.perf_counter()
-        print("Solved with best cell")
-        print(f"Steps: {steps}")
-        print(f"Time: {end - start:.2f} seconds")
-        print_board(board2)
+    print("Welcome to the Sudoku Game")
+    print("1. Easy")
+    print("2. Medium")
+    print("3. Hard")
+    choice = input("Choose difficulty (1-3): ")
+    if choice == "1":
+        difficulty = "Easy"
+    elif choice == "2":
+        difficulty = "Medium"
+    elif choice == "3":
+        difficulty = "Hard"
     else:
-        print("No solution exists")
+        print("Invalid choice")
+        return
+    play_game(difficulty)
 
 if __name__ == "__main__":
     main()
