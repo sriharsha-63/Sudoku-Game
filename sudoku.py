@@ -132,12 +132,35 @@ def count_solutions(board):
             if count > 1:
                 return count
     return count
-    
+
+def get_hint(board):
+    temp_board = copy.deepcopy(board)
+    if not solve_with_best_cell(temp_board):
+        return None
+    empty_cells = []
+    for i in range(9):
+        for j in range(9):
+            if board[i][j] == 0:
+                empty_cells.append((i, j))
+    if not empty_cells:
+        return None
+    row, col = random.choice(empty_cells)
+    return (row, col, temp_board[row][col])
+
+def get_hint_for_cell(board, row, col):
+    if board[row][col] != 0:
+        return None
+    temp_board = copy.deepcopy(board)
+    if not solve_with_best_cell(temp_board):
+        return None
+    return temp_board[row][col]
+
 def main():
     global steps
     steps = 0
     board = generate_random_puzzle()
     print_board(board)
+    steps = 0
     board1 = copy.deepcopy(board)
     start = time.perf_counter()
     if solve(board1):
