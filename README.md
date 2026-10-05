@@ -40,6 +40,7 @@ sudoku-solver/
 │   └── test_game.py
 │
 └── README.md
+```
 
 ### solver.py
 
