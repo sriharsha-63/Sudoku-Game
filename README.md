@@ -87,6 +87,28 @@ Then choose:
 2. Medium
 3. Hard
 
+## Testing
+
+The project includes automated unit tests for the main backend components.
+
+Tests cover:
+
+Sudoku validation and solving
+Best-cell heuristic
+Solution counting
+Puzzle generation
+Unique-solution checking
+Valid and invalid moves
+Undo functionality
+Cell hints
+Puzzle hints
+Input validation
+
+From the root: python -m unittest discover -s tests
+
+A successful test run should end with:
+OK
+
 ## Technologies
 
 * Python
