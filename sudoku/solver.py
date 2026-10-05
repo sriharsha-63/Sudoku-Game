@@ -1,4 +1,5 @@
 import random
+steps = 0
 
 def is_valid(board, row, col, num):
     if board[row][col]!=0:
