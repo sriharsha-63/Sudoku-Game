@@ -24,6 +24,7 @@ A Python-based Sudoku project that can generate puzzles by difficulty, solve Sud
 
 ## Project Structure
 
+```text
 sudoku-solver/
 │
 ├── sudoku/
@@ -32,6 +33,11 @@ sudoku-solver/
 │   ├── generator.py
 │   ├── game.py
 │   └── main.py
+│
+├── tests/
+│   ├── test_solver.py
+│   ├── test_generator.py
+│   └── test_game.py
 │
 └── README.md
 
