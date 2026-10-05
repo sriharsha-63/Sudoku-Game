@@ -25,6 +25,8 @@ def get_hint_for_puzzle(board):
     return (row, col, temp_board[row][col])
 
 def get_hint_for_cell(board, row, col):
+    if row < 0 or row > 8 or col < 0 or col > 8:
+        return "Invalid"
     if board[row][col] != 0:
         return "Filled"
     temp_board = copy.deepcopy(board)
@@ -33,21 +35,22 @@ def get_hint_for_cell(board, row, col):
     return temp_board[row][col]
 
 def compare_solvers(board):
-    global steps
-    steps = 0
+    solver.steps = 0
     temp_board1 = copy.deepcopy(board)
-    start = time.time()
+    start = time.perf_counter()
     solver.solve_with_normal_cell(temp_board1)
-    end = time.time()
-    print(f"Normal Cell Solver: Time taken: {end - start:.6f} seconds, Steps: {steps}")
-    steps = 0
+    end = time.perf_counter()
+    print(f"Normal Cell Solver: Time taken: {end - start:.6f} seconds, Steps: {solver.steps}")
+    solver.steps = 0
     temp_board2 = copy.deepcopy(board)
-    start = time.time()
+    start = time.perf_counter()
     solver.solve_with_best_cell(temp_board2)
-    end = time.time()
-    print(f"Best Cell Solver: Time taken: {end - start:.6f} seconds, Steps: {steps}")
+    end = time.perf_counter()
+    print(f"Best Cell Solver: Time taken: {end - start:.6f} seconds, Steps: {solver.steps}")
 
 def make_move(board, row, col, num):
+    if row < 0 or row > 8 or col < 0 or col > 8 or num < 1 or num > 9:
+        return False
     if board[row][col] != 0:
         return False
     elif solver.is_valid(board, row, col, num):
@@ -56,6 +59,8 @@ def make_move(board, row, col, num):
     return False
 
 def undo_move(board, original_board, row, col):
+    if row < 0 or row > 8 or col < 0 or col > 8:
+        return False
     if original_board[row][col] != 0:
         return False
     if board[row][col] != 0:
