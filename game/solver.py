@@ -2,7 +2,7 @@ import random
 import copy
 
 # Checks whether a number can be placed in a given cell without violating sudoku rules
-# Helper function for solve and generate_random_puzzle functions
+# Helper function for solve function
 def is_valid(board, row, col, num):
     if board[row][col]!=0:
         return False
@@ -20,8 +20,10 @@ def is_valid(board, row, col, num):
                 return False
     return True
 
-# Find the empty cell with the fewest valid candidates or MRV heuristic
-# Helper function for solve and generate_random_puzzle functions
+# Find the empty cell using MRV heuristic
+# MRV heuristic means that we choose the empty cell which is most constrained and thus having the least number of valid options
+# This is because if we choose a cell with fewer options, it is more likely to lead to a solution faster and reduce the search space
+# Helper function for solve function
 def find_empty(board):
     x = 10
     best_cell = None
@@ -41,19 +43,15 @@ def find_empty(board):
 def solve(board):
     x = find_empty(board)
     if not x:
-        return True, 0
+        return True
     row, col = x
-    steps = 0
     for num in range(1, 10):
-        steps += 1
         if is_valid(board, row, col, num):
             board[row][col] = num
-            solved, sub_steps = solve(board)
-            steps += sub_steps
-            if solved:
-                return True, steps
+            if solve(board):
+                return True
             board[row][col] = 0
-    return False, steps
+    return False
 
 # Display the sudoku board in a readable format
 def print_board(board):
@@ -71,7 +69,7 @@ def print_board(board):
 # Solve a copy of the puzzle and provide a random empty cell along with its correct value as a hint
 def get_hint_for_puzzle(board):
     temp_board = copy.deepcopy(board)
-    solved, _ = solve(temp_board)
+    solved = solve(temp_board)
     if not solved:
         return None
     empty_cells = []
@@ -91,7 +89,7 @@ def get_hint_for_cell(board, row, col):
     if board[row][col] != 0:
         return "Filled"
     temp_board = copy.deepcopy(board)
-    solved, _ = solve(temp_board)
+    solved = solve(temp_board)
     if not solved:
         return "Invalid"
     return temp_board[row][col]

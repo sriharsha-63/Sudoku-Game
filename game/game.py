@@ -1,7 +1,6 @@
 import copy
 
 from solver import print_board, get_hint_for_cell, get_hint_for_puzzle, make_move, undo_move, solve
-
 from generator import generate_random_puzzle
 
 # Run the sudoku game with the selected difficulty
@@ -58,7 +57,7 @@ def play_game(difficulty):
 
         elif choice == "5":
             temp_board = copy.deepcopy(original_board)
-            _, steps = solve(temp_board)
+            _ = solve(temp_board)
             print("Puzzle solved successfully")
             print_board(temp_board)
 
@@ -74,7 +73,8 @@ def main():
     print("1. Easy")
     print("2. Medium")
     print("3. Hard")
-    choice = input("Choose difficulty (1-3): ")
+    print("4. Expert")
+    choice = input("Choose difficulty (1-4): ")
 
     if choice == "1":
         difficulty = "Easy"
@@ -84,6 +84,9 @@ def main():
 
     elif choice == "3":
         difficulty = "Hard"
+
+    elif choice == "4":
+        difficulty = "Expert"
 
     else:
         print("Invalid choice")

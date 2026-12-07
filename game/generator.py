@@ -1,7 +1,8 @@
 import copy
 import random
 
-from solver import is_valid, find_empty, solve
+from solver import is_valid, find_empty
+from human_solver import logical_solve
 
 # Generate a complete valid sudoku board using randomized backtracking
 # Helper function for generate_random_puzzle function
@@ -46,20 +47,27 @@ def generate_random_puzzle_helper():
     for i, j in positions:
         temp = board[i][j]
         board[i][j] = 0
-        temp_board = copy.deepcopy(board)
-        if count_solutions(temp_board) != 1:
+        if count_solutions(board) != 1:
             board[i][j] = temp
     return board
 
-# Generate a puzzle based on the requested difficulty based on the number of steps required to solve it
+# Generate a puzzle based on the requested difficulty based on the hardest logical technique required to solve it
 def generate_random_puzzle(difficulty):
     while True:
         board = generate_random_puzzle_helper()
         temp_board = copy.deepcopy(board)
-        _, steps = solve(temp_board)
-        if steps < 500 and difficulty == "Easy":
+        solved, techniques_used = logical_solve(temp_board)
+        if difficulty == "Expert" and not solved:
             return board
-        elif steps < 1000 and difficulty == "Medium":
-            return board
-        elif steps >= 1000 and difficulty == "Hard":
+        if not solved:
+            continue
+        if "X-Wing" in techniques_used:
+            level = "Hard"
+        elif any(t in techniques_used for t in ["Pointing Pair", "Hidden Pair", "Naked Pair"]):
+            level = "Medium"
+        elif any(t in techniques_used for t in ["Naked Single", "Hidden Single"]):
+            level = "Easy"
+        else:
+            continue
+        if level == difficulty:
             return board
