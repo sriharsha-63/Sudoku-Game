@@ -53,46 +53,25 @@ def solve(board):
             board[row][col] = 0
     return False
 
-# Display the sudoku board in a readable format
-def print_board(board):
-    print("+" + "-------+" * 3)
-    for i, row in enumerate(board):
-        print("|", end=" ")
-        for j, num in enumerate(row):
-            print(num if num != 0 else ".", end=" ")
-            if (j + 1) % 3 == 0:
-                print("|", end=" ")
-        print()
-        if (i + 1) % 3 == 0:
-            print("+" + "-------+" * 3)
-
 # Solve a copy of the puzzle and provide a random empty cell along with its correct value as a hint
-def get_hint_for_puzzle(board):
-    temp_board = copy.deepcopy(board)
-    solved = solve(temp_board)
-    if not solved:
-        return None
-    empty_cells = []
+def get_hint_for_puzzle(board, solution):
+    hint_cells = []
     for i in range(9):
         for j in range(9):
-            if board[i][j] == 0:
-                empty_cells.append((i, j))
-    if not empty_cells:
+            if board[i][j] != solution[i][j]:
+                hint_cells.append((i, j))
+    if not hint_cells:
         return None
-    row, col = random.choice(empty_cells)
-    return (row, col, temp_board[row][col])
+    row, col = random.choice(hint_cells)
+    return (row, col, solution[row][col])
 
 # Solve a copy of the puzzle and provide the correct value for a specific cell as a hint
-def get_hint_for_cell(board, row, col):
+def get_hint_for_cell(board, row, col, solution):
     if row < 0 or row > 8 or col < 0 or col > 8:
         return "Invalid"
-    if board[row][col] != 0:
+    if board[row][col] == solution[row][col]:
         return "Filled"
-    temp_board = copy.deepcopy(board)
-    solved = solve(temp_board)
-    if not solved:
-        return "Invalid"
-    return temp_board[row][col]
+    return solution[row][col]
 
 # Validate and make a move on the board if it's valid
 def make_move(board, row, col, num):
