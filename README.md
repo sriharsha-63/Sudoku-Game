@@ -66,6 +66,7 @@ Contains the game-interaction and game-level operations.
 From the project root:  
 
 cd game
+
 python3 game.py
 
 Then choose your prefered difficulty:
