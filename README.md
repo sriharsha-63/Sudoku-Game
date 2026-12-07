@@ -1,4 +1,4 @@
-# Sudoku Solver And Generator
+# Sudoku Generator
 
 A Python-based sudoku project that can generate puzzles by difficulty, solves sudoku boards using recursive backtracking and provides interactive hints to the user through a terminal interface.
 
