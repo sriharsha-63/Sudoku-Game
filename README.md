@@ -80,7 +80,7 @@ Contains the graphical desktop application built using PySide6.
 
 1) Clone the Repository :
 
-git clone https://github.com/sriharsha63/Sudoku-Game.git
+git clone https://github.com/sriharsha-63/Sudoku-Game.git
 
 2) Navigate to the project directory :
 
