@@ -65,7 +65,7 @@ class SudokuWindow(QMainWindow):
         subtitle.setAlignment(Qt.AlignmentFlag.AlignCenter)
         subtitle.setStyleSheet("font-size: 18px;")
         self.difficulty_box = QComboBox()
-        self.difficulty_box.addItems(["Easy", "Medium", "Hard", "Expert"])
+        self.difficulty_box.addItems(["Easy", "Medium", "Hard"])
         self.difficulty_box.setFixedWidth(220)
         start_button = QPushButton("Start Game")
         start_button.setFixedWidth(220)

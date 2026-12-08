@@ -9,8 +9,7 @@ A sudoku project that can generate puzzles by difficulty, solves sudoku boards u
   * Easy
   * Medium
   * Hard
-  * Expert
-* Used human logical solving techniques such as naked singles, hidden singles, naked pairs, hidden pairs, pointing pairs, x-wings for puzzle difficulty classification.
+* Used human logical solving techniques such as naked singles, hidden singles, naked pairs, hidden pairs, pointing pairs for puzzle difficulty classification.
 * Validate sudoku moves according to sudoku rules.
 * Solve sudoku using recursive backtracking.
 * Used Minimum Remaining Values heuristic to select the empty cell which is having the least number of valid options.
@@ -23,7 +22,7 @@ A sudoku project that can generate puzzles by difficulty, solves sudoku boards u
 ## Project Structure
 
 ```text
-sudoku-solver/
+Sudoku-Game/
 │
 ├── game/
 │   ├── solver.py
@@ -39,8 +38,10 @@ sudoku-solver/
 Contains the core sudoku-solving algorithms.
 
 * Check whether a number can be placed in a cell.
+* Maintain row, column, and 3×3 box sets to track used numbers
+* Calculate valid candidates using set operations.
 * Find an empty cell using the MRV heuristic.
-* Solve sudoku using recursive backtracking.
+* Solve sudoku using optimized recursive backtracking with incremental candidate tracking.
 * Generate hints for individual cells and the entire puzzle.
 * Make and undo moves.
 
@@ -50,14 +51,14 @@ Contains the human puzzle solving algorithms which are used for puzzle generatio
 
 * Implemented naked singles and hidden singles for easier algorithms.
 * Implemented naked pairs, hidden pairs, pointing pairs for medium algorithms.
-* Implemented x-wing for difficult algorithms.
+* Determining whether a puzzle can be completely solved using the implemented logical techniques.
 
 ### generator.py
 
 Contains the puzzle generation and difficulty classification algorithms.
 
 * Generates a complete valid sudoku board using randomized backtracking.
-* Removes cell values in random order and checks whether the puzzle still has exactly one solution.
+* Removes cell values in random order while ensuring the puzzle still has exactly one solution.
 * Generates puzzles according to the requested difficulty.
 * Classify puzzles using the human puzzle solver algorithms.
 * Classified puzzles as Easy, Medium, Hard and Expert.
@@ -90,7 +91,7 @@ cd Sudoku-Generator
 
 python -m pip install PySide6
 
-4) Maintain the desktop display size to 100%.
+4) Make sure the desktop display size is 100%.
 
 5) Run the command from the current project root :
 
@@ -100,7 +101,6 @@ python -m game.gui
 1. Easy
 2. Medium
 3. Hard
-4. Expert
 
 ## Technologies
 

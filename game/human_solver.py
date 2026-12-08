@@ -1,3 +1,5 @@
+from solver import initialize_candidates
+
 # Finds all possible candidates for a given empty cell in the sudoku board
 def get_candidates(board, row, col):
     if board[row][col] != 0:
@@ -16,11 +18,16 @@ def get_candidates(board, row, col):
 
 # Finds all possible candidates for each empty cell in the sudoku board
 def get_candidates_board(board):
+    used_numbers = initialize_candidates(board)
+    if used_numbers is None:
+        return None
+    rows, cols, boxes = used_numbers
     candidates = [[set() for _ in range(9)] for _ in range(9)]
     for i in range(9):
         for j in range(9):
             if board[i][j] == 0:
-                candidates[i][j] = get_candidates(board, i, j)
+                box = (i // 3) * 3 + (j // 3)
+                candidates[i][j] = set(range(1, 10)) - (rows[i] | cols[j] | boxes[box])
     return candidates
 
 # Updates the candidates for all empty cells in the sudoku board after a number is placed in a specific cell
@@ -208,66 +215,28 @@ def pointing_pair(board, candidates):
                 changed = True
     return changed
 
-# Helper function for x_wing function
-def check_x_wing(board, candidates, is_row, num):
-    changed = False
-    positions = {}
-    for i in range(9):
-        cells = []
-        for j in range(9):
-            row, col = (i, j) if is_row else (j, i)
-            if board[row][col] == 0 and num in candidates[row][col]:
-                cells.append(j)
-        if len(cells) == 2:
-            positions[i] = cells
-    for i in positions:
-        for j in positions:
-            if i>=j:
-                continue
-            if positions[i] == positions[j]:
-                for k in range(9):
-                    if k != i and k != j:
-                        for col in positions[i]:
-                            row, c = (k, col) if is_row else (col, k)
-                            if board[row][c] == 0 and num in candidates[row][c]:
-                                candidates[row][c].discard(num)
-                                changed = True
-    return changed
-
-# Eliminate candidates from other rows or columns when two rows or columns have the same two candidate positions for a number
-def x_wing(board, candidates):
-    changed = False
-    for num in range(1, 10):
-        if check_x_wing(board, candidates, True, num):
-            changed = True
-        if check_x_wing(board, candidates, False, num):
-            changed = True
-    return changed
-
+# Solve a sudoku board using logical tecnhiques in a priority order
 def logical_solve(board):
     candidates = get_candidates_board(board)
+    if candidates is None:
+        return False, set()
     techniques_used = set()
     while True:
-        changed = False
         if naked_single(board, candidates):
-            changed = True
             techniques_used.add("Naked Single")
+            continue
         if hidden_single(board, candidates):
-            changed = True
             techniques_used.add("Hidden Single")
+            continue
         if naked_pair(board, candidates):
-            changed = True
             techniques_used.add("Naked Pair")
+            continue
         if hidden_pair(board, candidates):
-            changed = True
             techniques_used.add("Hidden Pair")
+            continue
         if pointing_pair(board, candidates):
-            changed = True
             techniques_used.add("Pointing Pair")
-        if x_wing(board, candidates):
-            changed = True
-            techniques_used.add("X-Wing")
-        if not changed:
-            break
+            continue
+        break
     solved = all(board[i][j] != 0 for i in range(9) for j in range(9))
     return solved, techniques_used
