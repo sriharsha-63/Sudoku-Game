@@ -61,7 +61,7 @@ Contains the puzzle generation and difficulty classification algorithms.
 * Removes cell values in random order while ensuring the puzzle still has exactly one solution.
 * Generates puzzles according to the requested difficulty.
 * Classify puzzles using the human puzzle solver algorithms.
-* Classified puzzles as Easy, Medium, Hard and Expert.
+* Classified puzzles as Easy, Medium and Hard.
 
 ### gui.py
 
