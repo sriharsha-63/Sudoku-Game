@@ -85,7 +85,7 @@ git clone https://github.com/sriharsha-63/Sudoku-Game.git
 
 2) Navigate to the project directory :
 
-cd Sudoku-Generator
+cd Sudoku-Game
 
 3) Install the required GUI dependency :
 
